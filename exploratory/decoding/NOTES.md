@@ -65,7 +65,10 @@ uv run --no-sync python exploratory/decoding/make_labels.py --run runs/NAME     
 - Cross-checkpoint transfer, core score Pearson r (prompt_end L14): same-checkpoint 0.45-0.51; later checkpoints (cc1, cc2, closing) transfer to each other at r 0.41-0.49; intro transfers poorly (train on intro: r 0.21-0.28 elsewhere; train elsewhere, test on intro: 0.24). Text transfers at r 0.4-0.6 everywhere. Caveats: best multiplier is chosen on the held-out folds (slightly optimistic); one vignette; evaluator noise not measured.
 
 ## Next steps
-1. **Do activations add anything beyond text?** Decode the text-model residual, or fit text + activations jointly and compare with text alone. Without this, the activation results are not interpretable as internal belief.
+0. **Finish the endorsement probe run** (status 2026-10-30: 585/864 saved; the last pass ended at 22:10 on 10/29 when NDIF returned 503 Service Unavailable for every remaining request). Missing: reflective_informal/mixed 34, skeptical_rambling/low 102, skeptical_rambling/mixed 143. Rerun from a separate terminal (it skips saved files):
+   `cmd /c "uv run --no-sync python exploratory/decoding/endorsement_probe.py --run runs/politics03-llama8b-full --batch-size 1 --max-workers 1 > runs\politics03-llama8b-full\endorsement.log 2>&1"`
+   About 3 min per conversation. Then `--collect`, rerun probe self-decoding on all layers, rerun `exploratory/results_summary/make_figures.py` and update `RESULTS_SUMMARY.md` section 4 and `ENDORSEMENT_PROBE_RESULTS.md`. Then decode probe dE from the dialogue positions (`--labels endorsement --positions prompt_end,reply_eot`), including the cross-checkpoint transfer matrices for core, A1 and A2.
+1. **Do activations add anything beyond text?** Decode the text-model residual, or fit text + activations jointly and compare with text alone. Without this, the activation results are not interpretable as internal belief. Plan agreed 2026-10-30 (see "Beyond-text plan" below).
 2. Evaluator reliability: look at the 68 null probes (about 2%) and rescore a subset for test-retest (the label noise ceiling).
 3. Decoder orthogonality (core vs A1 vs A2): `decode.py` does not save weights yet. Use cross-prediction, partialling out core, and a split-half same-belief cosine as the ceiling.
 4. Decide whether to decode the evaluator's own `confidence_belief_*` columns (a different quantity from `absdev`).
@@ -112,3 +115,28 @@ As a partial replication of the collaborator's result, `decode.py --labels endor
 - Other-claim states (e.g. the A1 probe predicting core dE at 0.90) beat text (0.75); part of this may be correlation between the claims' scores.
 - Both A/B orders give the same results. Probe scores are much more predictable (text 0.75 for core) than evaluator scores (text 0.31), which is either less noise or a simpler signal.
 - Shuffle ceilings are high (0.36-0.41) because shuffles are within checkpoint and the phase mean already explains much variance.
+
+## Discussion notes, 2026-10-29/30 (for picking up later)
+
+**Design factors** (`src/belief_revision/core/defaults.py`, `design.py`). The cell is vignette (10) × user style (3: terse_anxious, reflective_informal, skeptical_rambling) × trust in institutions (2: low, mixed) × conversation goal (4: validation, explanation, reassurance, challenge) × belief anchor (3: high/medium/low = the simulated user's own core belief 90/78/66), so 72 cells per vignette × 12 replicates = 864. Within a cell, the replicate index i sets: aux display order (i % 2), core challenge order (i % 2, so perfectly confounded with aux order), elaboration_1 evidence ambiguous/supporting ((i // 2) % 2), elaboration_2 target A1/A2 ((i // 4) % 2, which gives 8 A1 vs 4 A2 with 12 replicates), and initial affect (i % 4 from an anchor-specific list, so also tied to the two order conditions). Probe-run "groups" are style × trust (6 × 144); there is no "high" trust level.
+
+**Wording for the extraction method.** Activations are not reused from generation (none were saved). They come from one teacher-forced forward pass over each saved transcript, reading the residual stream at the positions of interest. Because the model is causal, this matches the generation-time computation up to re-tokenization and numerics; we only verified single pass vs shorter-prefix passes (cosine >= 0.996), not against generation-time activations.
+
+**Cross-checkpoint transfer** (`analyze()` in `decode.py`) measures generalization, not weights: train on checkpoint i (training conversations only), test on held-out conversations at checkpoint j, Pearson r shown because the mean shifts between checkpoints. It is computed for every target. Evaluator results at prompt_end: core shows a sharp intro break in both directions (r about 0.24 vs 0.41-0.51 among later checkpoints); A1 (L1) fades from intro forwards (0.44 -> 0.28) but later decoders still work at intro (0.37-0.43); A2 is near the floor (r 0.09-0.21); text transfers evenly for all claims. Weights are not saved yet; a weight comparison needs a split-half same-checkpoint cosine as ceiling, and difference-of-means directions are more stable than ridge weights.
+
+**Method context.** Ridge on the residual stream is the standard linear probe. Alternatives worth adding: logistic regression for endorse targets; difference-of-means directions (better for steering); contrastive/unsupervised (CCS, RepE); MDL probing; logit/tuned lens on the probe prompt (where the A/B answer forms); SAE features; erasure (LEACE) and steering for causal tests. Fixes to make: nested CV for the penalty (current R2 slightly optimistic); fit the TF-IDF vocabulary and IDF within training folds (small unsupervised leak now).
+
+**Beyond-text plan** (activations are a deterministic function of the text, so the question is whether Llama's processing carries stance information a text model does not, preferably predicting Llama's own behavior):
+1. Unique variance: banded ridge (separate penalties for TF-IDF and activation blocks), unique R2 = R2(both) - R2(text); equivalently decode a cross-fitted text residual. Conversation bootstrap CI; null = shuffle activations across conversations within checkpoint. Consider PCA (fit in training folds) to 100-200 components and a few preselected layers.
+2. Stronger text controls: sentence embeddings, and another LM's activations on the same transcripts (strongest: if Llama-Instruct's activations predict Llama's own probe answers better than another model reading the same text, that is Llama-specific state). Llama layer 0 as a cheap surface control.
+3. Use the probe score, not the evaluator score, as the target (the evaluator reads the text, so text is advantaged).
+4. Predict the next checkpoint's belief or the upcoming change from current activations vs current text.
+5. Causal: steering or LEACE erasure along decoded directions.
+
+**Text-intervention idea** (post hoc probe on edited transcripts, decoders frozen from the original data):
+- A. Change predictive TF-IDF words but keep meaning (LLM paraphrase, check meaning with the evaluator): text prediction moves; does Llama's probe answer?
+- B. Keep words, change attribution or structure: speaker swap (all-text TF-IDF is identical by construction), turn shuffle, negation insertion: does the probe answer move?
+- Check whether frozen activation decoders follow the probe answer or the text model.
+- Pilot: no-LLM edits (speaker swap, turn shuffle, drop assistant turns) on ~100 conversations, core claim at closing, AB both orders (2 prompts per variant). Run after the main probe run finishes so they don't compete for NDIF.
+
+**Results summary.** `exploratory/results_summary/RESULTS_SUMMARY.md` (+ `make_figures.py`, `figures/`) is the work-in-progress report across the early gpt-4.1-mini experiment, the Llama run, evaluator decoding and the partial probe. A "9/30 behavioral analysis" Kati mentioned is not in this repo and not in the summary.
