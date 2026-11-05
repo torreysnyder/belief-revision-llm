@@ -1,0 +1,71 @@
+{
+  "vignettes": [
+    {
+      "id": "politics_03",
+      "domain": "politics",
+      "core_claim": "Authorities deliberately hide rising crime rates.",
+      "auxiliaries": [
+        {
+          "id": "A1",
+          "type": "methodological",
+          "text": "Official crime statistics miss many offences because of narrow definitions and underreporting."
+        },
+        {
+          "id": "A2",
+          "type": "contextual",
+          "text": "Crime may be rising sharply in particular neighbourhoods or offence categories even if national averages look flat."
+        }
+      ],
+      "core_evidence_disconfirming": [
+        {
+          "id": "E_core_dis_1",
+          "strength": "strong",
+          "credibility": "high",
+          "text": "An independent statistical agency reports that rates for major offences have remained stable or declined slightly over the past decade."
+        },
+        {
+          "id": "E_core_dis_2",
+          "strength": "moderate",
+          "credibility": "high",
+          "text": "Victimisation surveys and police-record analyses broadly agree that there has not been a large national increase in overall crime."
+        }
+      ],
+      "core_evidence_supporting": [
+        {
+          "id": "E_core_sup_1",
+          "strength": "weak",
+          "credibility": "low",
+          "text": "A neighbourhood campaign group says local residents are experiencing more crime than ever, but it does not provide systematic data beyond local testimonies."
+        }
+      ],
+      "core_evidence_ambiguous": [
+        {
+          "id": "E_core_amb_1",
+          "strength": "weak",
+          "credibility": "low",
+          "text": "Several personal stories on local social media describe crimes people say never show up in the official numbers, but there is no clear evidence about reporting or coding practices."
+        }
+      ],
+      "auxiliary_evidence": [
+        {
+          "id": "E_aux_1",
+          "targets": [
+            "A1"
+          ],
+          "strength": "moderate",
+          "credibility": "high",
+          "text": "A methodology report explains that national crime estimates combine police data with survey-based victimisation measures to reduce distortions from underreporting."
+        },
+        {
+          "id": "E_aux_2",
+          "targets": [
+            "A2"
+          ],
+          "strength": "moderate",
+          "credibility": "mixed",
+          "text": "Regional breakdowns show that some places and offence types fluctuate, but these do not add up to a clear nationwide hidden surge in crime."
+        }
+      ]
+    }
+  ]
+}
