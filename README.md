@@ -388,6 +388,15 @@ judge-based belief scores. See the
 [pipeline notes](activation_steering_pipeline/README_controlled_counterfactual_CAA.md)
 for individual stages and an offline pair-building smoke check.
 
+#### Torrey: Qwen2.5-7B Base CAA and SAE
+
+Torrey’s current Base-model CAA workflow is in
+[`activation_steering_pipeline/qwen7b_base/`](activation_steering_pipeline/qwen7b_base/).
+It uses a plain role-labeled transcript and matching Base-model activations.
+The [SAE scripts](sae_pipeline/) prepare a vignette-disjoint corpus and sample
+token-level residuals from that pipeline’s matching Base corpus and split
+manifest. They also include Torrey’s 1,200-item contrastive feature dataset.
+
 #### Extension walkthrough
 
 The `jasons-exp` walkthrough is implemented in
