@@ -140,3 +140,13 @@ As a partial replication of the collaborator's result, `decode.py --labels endor
 - Pilot: no-LLM edits (speaker swap, turn shuffle, drop assistant turns) on ~100 conversations, core claim at closing, AB both orders (2 prompts per variant). Run after the main probe run finishes so they don't compete for NDIF.
 
 **Results summary.** `exploratory/results_summary/RESULTS_SUMMARY.md` (+ `make_figures.py`, `figures/`) is the work-in-progress report across the early gpt-4.1-mini experiment, the Llama run, evaluator decoding and the partial probe. A "9/30 behavioral analysis" Kati mentioned is not in this repo and not in the summary.
+
+## Beyond-text analysis, nested and in-fold (2026-11-23)
+
+`beyond_text.py` (output in `decoding/beyond_text*.csv`, about 20 min, no NDIF): probe E within checkpoint, reply_eot activations. TF-IDF is fit in fold, the penalty and block weights come from an inner 4-fold CV, there's a sentence-embedding block (all-mpnet-base-v2: mean user turns, mean assistant turns, last reply), and banded kernel ridge has a zero-allowing weight grid. Checks: in-fold TF-IDF with all-train equals `decode.tfidf`; on synthetic data a noise block gives unique R2 ≈ 0 and a signal block gives unique R2 only for the target that uses it.
+
+Mean within-checkpoint R2 (core / A1 / A2): tfidf 0.662 / 0.392 / 0.671; emb 0.558 / 0.349 / 0.674; tfidf+emb 0.669 / 0.444 / 0.725; act L15 0.647 / 0.335 / 0.583; tfidf+emb+act L15 0.717 / 0.481 / 0.739.
+- The old shortcuts barely mattered: in-fold, nested TF-IDF for core is 0.662 vs 0.650 in `act_text_overlap.csv`, and act L15 is 0.647 vs 0.649.
+- Unique R2 of act beyond tfidf+emb (95% bootstrap CI over conversations): L0 ≈ 0 for every claim (a surface control). It rises through L4-12 and peaks at L15: core 0.048 [0.036, 0.061], A1 0.037 [0.023, 0.050], A2 0.015 [0.009, 0.021]. Late layers stay at about 0.03.
+- For core at L15 that is about 15% of the variance text leaves unexplained. It is positive at every checkpoint, largest at intro (+0.07) and core_challenge_1 (+0.06).
+- Remaining controls: another LM's activations on the same transcripts, and the held-out vignette test on the six-vignette runs.
