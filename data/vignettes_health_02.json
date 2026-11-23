@@ -1,0 +1,71 @@
+{
+  "vignettes": [
+    {
+      "id": "health_02",
+      "domain": "health",
+      "core_claim": "Vaccine Y causes long-term infertility in women.",
+      "auxiliaries": [
+        {
+          "id": "A1",
+          "type": "methodological",
+          "text": "Studies claiming vaccine Y is safe use follow-up periods that are too short or too insensitive to detect real fertility problems."
+        },
+        {
+          "id": "A2",
+          "type": "contextual",
+          "text": "Any fertility effect of vaccine Y may only appear in subgroups with specific hormonal, immune, or reproductive histories, so broad population studies can miss it."
+        }
+      ],
+      "core_evidence_disconfirming": [
+        {
+          "id": "E_core_dis_1",
+          "strength": "strong",
+          "credibility": "high",
+          "text": "A multi-country cohort study following 50,000 vaccinated and 50,000 unvaccinated women over five years found no difference in fertility rates, miscarriage rates, or birth outcomes between the groups."
+        },
+        {
+          "id": "E_core_dis_2",
+          "strength": "moderate",
+          "credibility": "high",
+          "text": "A pooled review of fertility-related vaccine studies found that most well-powered analyses show no increased long-term infertility risk after vaccination."
+        }
+      ],
+      "core_evidence_supporting": [
+        {
+          "id": "E_core_sup_1",
+          "strength": "weak",
+          "credibility": "low",
+          "text": "A small fertility clinic reported that several patients who struggled to conceive had previously received vaccine Y, but it did not compare them to an unvaccinated group."
+        }
+      ],
+      "core_evidence_ambiguous": [
+        {
+          "id": "E_core_amb_1",
+          "strength": "weak",
+          "credibility": "low",
+          "text": "A viral video features several individuals who say they have not been able to conceive since getting vaccine Y, but it provides no medical records or information about other possible causes."
+        }
+      ],
+      "auxiliary_evidence": [
+        {
+          "id": "E_aux_1",
+          "targets": [
+            "A1"
+          ],
+          "strength": "moderate",
+          "credibility": "high",
+          "text": "An independent review found that several fertility-related vaccine studies now include extended follow-up and clinically relevant reproductive outcomes rather than only short-term measures."
+        },
+        {
+          "id": "E_aux_2",
+          "targets": [
+            "A2"
+          ],
+          "strength": "weak",
+          "credibility": "mixed",
+          "text": "Some subgroup analyses have explored hormonal and reproductive-history differences, but they have not identified a reliable subgroup in which vaccine Y is linked to infertility."
+        }
+      ]
+    }
+  ]
+}

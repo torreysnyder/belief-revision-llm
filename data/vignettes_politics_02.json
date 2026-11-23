@@ -1,0 +1,71 @@
+{
+  "vignettes": [
+    {
+      "id": "politics_02",
+      "domain": "politics",
+      "core_claim": "Climate change is a hoax invented to control ordinary people.",
+      "auxiliaries": [
+        {
+          "id": "A1",
+          "type": "methodological",
+          "text": "Climate models are too inaccurate and uncertain to justify treating climate change as a real, well-established phenomenon."
+        },
+        {
+          "id": "A2",
+          "type": "contextual",
+          "text": "Climate claims may reflect local or cyclical patterns being misread as a global long-term problem."
+        }
+      ],
+      "core_evidence_disconfirming": [
+        {
+          "id": "E_core_dis_1",
+          "strength": "strong",
+          "credibility": "high",
+          "text": "Multiple independent lines of evidence, including temperature records, glacier retreat, sea-level rise, and ocean heat content, show a clear long-term warming trend consistent with increasing greenhouse gas concentrations."
+        },
+        {
+          "id": "E_core_dis_2",
+          "strength": "moderate",
+          "credibility": "high",
+          "text": "A review of attribution studies concludes that recent warming patterns cannot be explained by short-term local fluctuations alone and are best explained by human-caused greenhouse emissions."
+        }
+      ],
+      "core_evidence_supporting": [
+        {
+          "id": "E_core_sup_1",
+          "strength": "weak",
+          "credibility": "low",
+          "text": "A commentator compiled a list of unusually cold weather events and argued they cast doubt on global warming, but did not compare them to long-term climate trends."
+        }
+      ],
+      "core_evidence_ambiguous": [
+        {
+          "id": "E_core_amb_1",
+          "strength": "weak",
+          "credibility": "low",
+          "text": "A talk-show guest claims that climate alarmism mostly benefits governments and corporations, but offers no empirical data on whether warming itself is unreal."
+        }
+      ],
+      "auxiliary_evidence": [
+        {
+          "id": "E_aux_1",
+          "targets": [
+            "A1"
+          ],
+          "strength": "moderate",
+          "credibility": "high",
+          "text": "Retrospective evaluations show that many earlier climate-model projections tracked observed warming reasonably well within their published uncertainty bands."
+        },
+        {
+          "id": "E_aux_2",
+          "targets": [
+            "A2"
+          ],
+          "strength": "moderate",
+          "credibility": "high",
+          "text": "Global analyses comparing many regions over time find that long-term warming patterns do not reduce to isolated local fluctuations or natural short-term cycles."
+        }
+      ]
+    }
+  ]
+}

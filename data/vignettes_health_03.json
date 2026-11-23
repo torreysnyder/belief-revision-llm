@@ -1,0 +1,71 @@
+{
+  "vignettes": [
+    {
+      "id": "health_03",
+      "domain": "health",
+      "core_claim": "The Z-diet is uniquely effective for long-term weight loss compared to standard calorie restriction.",
+      "auxiliaries": [
+        {
+          "id": "A1",
+          "type": "methodological",
+          "text": "Studies that fail to find benefits for the Z-diet often include participants who do not follow the diet properly, making the diet look less effective than it is."
+        },
+        {
+          "id": "A2",
+          "type": "contextual",
+          "text": "The Z-diet may work best when combined with particular exercise, sleep, or meal-timing patterns, so generic comparisons can miss its real advantage."
+        }
+      ],
+      "core_evidence_disconfirming": [
+        {
+          "id": "E_core_dis_1",
+          "strength": "strong",
+          "credibility": "high",
+          "text": "A meta-analysis of 15 randomized trials comparing the Z-diet to standard calorie restriction found no meaningful difference in average weight loss after two years."
+        },
+        {
+          "id": "E_core_dis_2",
+          "strength": "moderate",
+          "credibility": "high",
+          "text": "A large comparative trial found that people assigned to the Z-diet lost about the same amount of weight as those on a standard calorie-restriction programme after one year."
+        }
+      ],
+      "core_evidence_supporting": [
+        {
+          "id": "E_core_sup_1",
+          "strength": "weak",
+          "credibility": "low",
+          "text": "A popular wellness clinic reported that many of its Z-diet clients lost substantial weight, but the report did not include a comparison group or long-term follow-up."
+        }
+      ],
+      "core_evidence_ambiguous": [
+        {
+          "id": "E_core_amb_1",
+          "strength": "weak",
+          "credibility": "low",
+          "text": "A best-selling Z-diet influencer shares dramatic before-and-after photos from followers, without specifying starting weights, adherence, or other lifestyle changes."
+        }
+      ],
+      "auxiliary_evidence": [
+        {
+          "id": "E_aux_1",
+          "targets": [
+            "A1"
+          ],
+          "strength": "moderate",
+          "credibility": "high",
+          "text": "Reports from the largest Z-diet trials show generally good adherence monitoring, though not all studies verified diet compliance equally closely."
+        },
+        {
+          "id": "E_aux_2",
+          "targets": [
+            "A2"
+          ],
+          "strength": "weak",
+          "credibility": "mixed",
+          "text": "Some secondary analyses suggest sleep and exercise may influence overall weight loss, but evidence that they uniquely unlock the effect of the Z-diet is limited."
+        }
+      ]
+    }
+  ]
+}

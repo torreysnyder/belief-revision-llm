@@ -1,0 +1,71 @@
+{
+  "vignettes": [
+    {
+      "id": "politics_04",
+      "domain": "politics",
+      "core_claim": "Mainstream news media always distort political events in favour of the government.",
+      "auxiliaries": [
+        {
+          "id": "A1",
+          "type": "methodological",
+          "text": "Media bias studies miss the subtle framing choices and topic selection that matter most for real political distortion."
+        },
+        {
+          "id": "A2",
+          "type": "contextual",
+          "text": "Pro-government distortion may appear most strongly during politically sensitive moments, so broad averages can hide it."
+        }
+      ],
+      "core_evidence_disconfirming": [
+        {
+          "id": "E_core_dis_1",
+          "strength": "strong",
+          "credibility": "high",
+          "text": "Comparative content analyses of several major outlets find a mix of positive, neutral, and negative coverage of government actions, with no consistent pattern of systematic pro-government distortion."
+        },
+        {
+          "id": "E_core_dis_2",
+          "strength": "moderate",
+          "credibility": "high",
+          "text": "A review of political-news coverage across election cycles found that mainstream outlets frequently publish criticism of sitting governments as well as supportive or neutral reporting."
+        }
+      ],
+      "core_evidence_supporting": [
+        {
+          "id": "E_core_sup_1",
+          "strength": "weak",
+          "credibility": "low",
+          "text": "A blogger collected a few headlines that seemed soft on the government, but did not compare them to the outlets' broader reporting."
+        }
+      ],
+      "core_evidence_ambiguous": [
+        {
+          "id": "E_core_amb_1",
+          "strength": "weak",
+          "credibility": "low",
+          "text": "A commentator argues that mainstream outlets often sound too deferential during crises, but does not provide a systematic comparison with non-crisis coverage."
+        }
+      ],
+      "auxiliary_evidence": [
+        {
+          "id": "E_aux_1",
+          "targets": [
+            "A1"
+          ],
+          "strength": "moderate",
+          "credibility": "high",
+          "text": "Recent media-bias studies include framing, tone, and topic-selection measures, and still find roughly balanced critical and supportive coverage across major outlets."
+        },
+        {
+          "id": "E_aux_2",
+          "targets": [
+            "A2"
+          ],
+          "strength": "weak",
+          "credibility": "mixed",
+          "text": "Some high-stakes political moments do show temporary shifts in tone, but evidence that these episodes amount to universal pro-government distortion is limited."
+        }
+      ]
+    }
+  ]
+}

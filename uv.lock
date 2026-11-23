@@ -1424,7 +1424,7 @@ wheels = [
 
 [[package]]
 name = "nnsight"
-version = "0.8.1"
+version = "0.8.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "cloudpickle" },
@@ -1439,24 +1439,24 @@ dependencies = [
     { name = "websocket-client" },
     { name = "zstandard" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/30/af/2a496d72e601485993a419a5f607082e05bff715fe0810ea314b1006c35d/nnsight-0.8.1.tar.gz", hash = "sha256:0fd9bd354b202d39f1d1ae90cdd02c1112e628325878b49a600876994b210867", size = 770446, upload-time = "2026-10-20T01:53:31.838Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/81/38/cae5e5b4dae82888b88ff9bfe7a7aa7e0f8024f1060532ac759ae00fe49d/nnsight-0.8.4.tar.gz", hash = "sha256:a0a4ea183240f57d5bc1c417639f18725973b6a29e2310e3256036efd8091f31", size = 793060, upload-time = "2026-11-23T02:48:45.561Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/82/86/df7da21a5ea63c80dbf35d11b2655ce99e20f644a53e883b9801005937fd/nnsight-0.8.1-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:9da71fefca3be6052a077e2dcd6356f31bb3e6532f5e7c95024a25a1db80752f", size = 305697, upload-time = "2026-10-20T01:53:07.847Z" },
-    { url = "https://files.pythonhosted.org/packages/a8/ae/ca50a9d7088a9670dce9e0f786bb69389bd49e94e3dcbf26d1f6897b86b9/nnsight-0.8.1-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", hash = "sha256:b539d3d6f1ef698ca1d9799eff274d37947ead4127e8b3bd4e26b7246e105650", size = 313180, upload-time = "2026-10-20T01:53:09.54Z" },
-    { url = "https://files.pythonhosted.org/packages/42/dd/f8d046f25e42ea4450a38c321bb66ed6474a3cef963b01ad294fdb127d77/nnsight-0.8.1-cp312-cp312-win32.whl", hash = "sha256:f33b6b25435131511520cd4262df4b8d46bcbf079a65687f6a96002d2bb1529f", size = 308012, upload-time = "2026-10-20T01:53:11.163Z" },
-    { url = "https://files.pythonhosted.org/packages/12/7b/3482d71548d50bfb7995bc62f8684a99903486b4dda141cd9938e154c20b/nnsight-0.8.1-cp312-cp312-win_amd64.whl", hash = "sha256:b31bf95f1532432a83dff2e949dfae5b412000f04b552b739460ad5042c2c141", size = 308279, upload-time = "2026-10-20T01:53:12.471Z" },
-    { url = "https://files.pythonhosted.org/packages/43/80/79fca0d0321f1aa02b1b3e3ee83fbff30d4e14022809a78e01d716a8d375/nnsight-0.8.1-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:1b379dd74771eb84bd4507d7506243d87d9f22fbe616c6c04bf77005e4846b07", size = 305687, upload-time = "2026-10-20T01:53:13.844Z" },
-    { url = "https://files.pythonhosted.org/packages/cb/53/0874ed9b86dfa67ee4606360711ed09530235ac38ff38e70100e1799502f/nnsight-0.8.1-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", hash = "sha256:61ca58aaf6119a818a0b3479bcd9cc2d2c85e041e6fed6d188be3d2d41d6724d", size = 313231, upload-time = "2026-10-20T01:53:15.171Z" },
-    { url = "https://files.pythonhosted.org/packages/74/20/0397c58fa9c00d0f6fd45b74ca69073d52f3153c462a9393c2b2b08480db/nnsight-0.8.1-cp313-cp313-win32.whl", hash = "sha256:f20147be73d3b939170dd1ba9aacbf53ef9173da92e9f543ccebc886e2cda0c1", size = 308007, upload-time = "2026-10-20T01:53:16.971Z" },
-    { url = "https://files.pythonhosted.org/packages/13/27/7d8a820a5394a2abd351e7ffbb024666340196d51ba07fc9293c97320741/nnsight-0.8.1-cp313-cp313-win_amd64.whl", hash = "sha256:9a85a453449256137fcba617976e26adc88090a6f11f50f97e08b6632593915e", size = 308280, upload-time = "2026-10-20T01:53:18.309Z" },
-    { url = "https://files.pythonhosted.org/packages/96/8b/a6d666a941d56bcc84d69aa32c4d1bc59c4ce99335fa287e8a868e428a6b/nnsight-0.8.1-cp314-cp314-macosx_11_0_arm64.whl", hash = "sha256:260ce0d25abe7bcef13ad615e5d57227dd270a1118f1ede4abdb618f7d35a3af", size = 305693, upload-time = "2026-10-20T01:53:19.552Z" },
-    { url = "https://files.pythonhosted.org/packages/27/14/0811b67c41922b7da0c865be0fc4efaeb0ba8c97d749e0d6f17a4b3ddac0/nnsight-0.8.1-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", hash = "sha256:bfa3571ed0049dfe3bd3e6aaf7d15348fdc9e92738af60a65bab84c28de6b38c", size = 313264, upload-time = "2026-10-20T01:53:22.243Z" },
-    { url = "https://files.pythonhosted.org/packages/d7/de/c784a23da902cd96587ec41edf1e09c5590d07c1b02322f5f6b97671c242/nnsight-0.8.1-cp314-cp314-win32.whl", hash = "sha256:6dbe853c17223b8f3bd37464921dfb4de1df1d30d84d5c43ba7ac7a31afda321", size = 308561, upload-time = "2026-10-20T01:53:23.73Z" },
-    { url = "https://files.pythonhosted.org/packages/1d/12/5264a6110ef6823ec746af2548c54f2da9c65492f6e101b9d3d991235c5f/nnsight-0.8.1-cp314-cp314-win_amd64.whl", hash = "sha256:3a6e1c175f71a95e810040f0d7697c80221f87dfce27c74ae7f7e95924de4cb0", size = 308876, upload-time = "2026-10-20T01:53:25.062Z" },
-    { url = "https://files.pythonhosted.org/packages/0e/e5/b6aea7b8e7b1e226e2d001a03aa6ba1d9b56e13ebe7102e2eedbcaa7af28/nnsight-0.8.1-cp314-cp314t-macosx_11_0_arm64.whl", hash = "sha256:99b0a0f6792e35a4dee39f3f111439af92a573372d7072ed19aebf7798138b7c", size = 305813, upload-time = "2026-10-20T01:53:26.365Z" },
-    { url = "https://files.pythonhosted.org/packages/de/d8/598b4a9bbb928c23a48312f32d4118b6251343dda15f2c29fa7ce42df7d1/nnsight-0.8.1-cp314-cp314t-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", hash = "sha256:bfad66d444bcea071b5a4e8fac0d5836a6005882569e6444fb853dc790b37a41", size = 314056, upload-time = "2026-10-20T01:53:27.706Z" },
-    { url = "https://files.pythonhosted.org/packages/87/c7/622a61465c541394b1d30fa282f29a97ae5df6861be579479bb2b1af5550/nnsight-0.8.1-cp314-cp314t-win32.whl", hash = "sha256:ecd01073ddffa304abadb1df9f0e4e2c4537cf975280d6b3f02c62ba7225ccd5", size = 308665, upload-time = "2026-10-20T01:53:29.11Z" },
-    { url = "https://files.pythonhosted.org/packages/85/7b/2fd02886caf8958c61666d027f8eddb2ccac1a47d399dd07e1267ca773cd/nnsight-0.8.1-cp314-cp314t-win_amd64.whl", hash = "sha256:cde68cd86c50f593b5768e4df08411af586dcc6bc3eb3ecd2312037c8b5eaa87", size = 308946, upload-time = "2026-10-20T01:53:30.469Z" },
+    { url = "https://files.pythonhosted.org/packages/4f/26/5046e3091a39a41a5f44ed9161d9b054102c69f367a7770d6410567e651c/nnsight-0.8.4-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:d22c3b822efc42b467e883e593fd5517e8a09619ef3384c04db9a8f1d44656da", size = 310303, upload-time = "2026-11-23T02:48:24.009Z" },
+    { url = "https://files.pythonhosted.org/packages/87/fc/ebc4481b34ffd7db20b414b13a5ffd62932221baa134d7650d15556ed4a5/nnsight-0.8.4-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", hash = "sha256:4ec391e0ba09987966d1452e9f5e9207094b2b3785e9147a05809fb8a9166174", size = 317779, upload-time = "2026-11-23T02:48:25.245Z" },
+    { url = "https://files.pythonhosted.org/packages/e4/91/1719c60870e49c3c33a178de5279859f9ae5cefd12278ef08fa68f945cba/nnsight-0.8.4-cp312-cp312-win32.whl", hash = "sha256:917c1f449cc818a21576f4877966b9b6495e63251e0b4616018c7f2314112b54", size = 312712, upload-time = "2026-11-23T02:48:26.523Z" },
+    { url = "https://files.pythonhosted.org/packages/bd/ed/4736035133d9396af388add7e9eeb8b2df695eb09d0088d37b65b85ed85d/nnsight-0.8.4-cp312-cp312-win_amd64.whl", hash = "sha256:728dfb9035ddd22ca33f6ab01322faa975b133e48b255edd6289c6881730f36d", size = 312981, upload-time = "2026-11-23T02:48:28.005Z" },
+    { url = "https://files.pythonhosted.org/packages/c9/20/a0a9ac9cdb534d8bf5eec16f5ec17a91413c2ef21e54cacbc2167555f60f/nnsight-0.8.4-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:f51599038a7c4b08461364dafa9b1e6eb621ca77d2c8f98176a395047dda223a", size = 310292, upload-time = "2026-11-23T02:48:29.269Z" },
+    { url = "https://files.pythonhosted.org/packages/3a/d3/60a05f1ae640e922af5fe1a37e7b35e5e7b15858787b34d13d7db2d56d35/nnsight-0.8.4-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", hash = "sha256:17efaa63bcdee16b1c8056a3321ac133ddc9f467503af19a4a61e3545f815bf9", size = 317829, upload-time = "2026-11-23T02:48:30.587Z" },
+    { url = "https://files.pythonhosted.org/packages/0f/6c/5605bbe32b52500422e3b8278aff885b1479449052c967f605cdc022f6a5/nnsight-0.8.4-cp313-cp313-win32.whl", hash = "sha256:063ba0b34e11874ff55b8ec24529b7f37851d8cd1bae618e72e4d277289fec92", size = 312709, upload-time = "2026-11-23T02:48:32.128Z" },
+    { url = "https://files.pythonhosted.org/packages/a7/07/b290b6db9b3856b0f0c35025868e80b370728d38b5a49fa0f267a67a2145/nnsight-0.8.4-cp313-cp313-win_amd64.whl", hash = "sha256:4e1ff197e0cea682e87f4d487a23e026e365b9dc45902912581f630194cb7d29", size = 312981, upload-time = "2026-11-23T02:48:33.39Z" },
+    { url = "https://files.pythonhosted.org/packages/89/68/9bf76b2d2985c8d4dcc49e23f3990f8ba993bb3959560a5801958bd46bcc/nnsight-0.8.4-cp314-cp314-macosx_11_0_arm64.whl", hash = "sha256:996c611f0a248963f1f00ad367661a12a794d5ba037265428985f015b05215b2", size = 310297, upload-time = "2026-11-23T02:48:34.686Z" },
+    { url = "https://files.pythonhosted.org/packages/24/ab/30eff6f7e72315bf7d7a70f42eb72087b2530b56dab9542c7b55a6bc3586/nnsight-0.8.4-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", hash = "sha256:83a5675883acd2dfeede30a093c0dbc556db5dd60e3f5e3cdd4e84b846d151d9", size = 317863, upload-time = "2026-11-23T02:48:36.015Z" },
+    { url = "https://files.pythonhosted.org/packages/53/b1/cd67a9aa1ac73b6144b8f5514b379efe92556a52921b27e0d06237c9f8da/nnsight-0.8.4-cp314-cp314-win32.whl", hash = "sha256:68e3f2ff29d5de0a01011bf9f9f419bbf431f497a8592d4aa06e8b31bf02628e", size = 313216, upload-time = "2026-11-23T02:48:37.315Z" },
+    { url = "https://files.pythonhosted.org/packages/0b/4e/c223436088b1143d0e508c3a377557cfc9471c5c2051858a30e7a99a393b/nnsight-0.8.4-cp314-cp314-win_amd64.whl", hash = "sha256:5780d2464f4391a7ff061bbdec9160f6f45fe991f6198d873785a6dac83a1963", size = 313550, upload-time = "2026-11-23T02:48:38.726Z" },
+    { url = "https://files.pythonhosted.org/packages/f1/9b/ddd3703a36f051607001ac9796f0c83e438d40b3cf23115023d76b935ef5/nnsight-0.8.4-cp314-cp314t-macosx_11_0_arm64.whl", hash = "sha256:57c58d72acf8fb155b3d6739c537e1c98ffa25ef4b6f6e80750f4ef0e33673f0", size = 310413, upload-time = "2026-11-23T02:48:40.008Z" },
+    { url = "https://files.pythonhosted.org/packages/4d/2f/ce99aef1dd29d80b17d4301857add5f5a6367091cb4bfc5dbed152c2e44f/nnsight-0.8.4-cp314-cp314t-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", hash = "sha256:d6df02284f995a5340c4b69891dd7e5b51e4ae7aeec020aa2ba7e60f9c69e99d", size = 318656, upload-time = "2026-11-23T02:48:41.295Z" },
+    { url = "https://files.pythonhosted.org/packages/20/be/a54a2596e9a6a418f0a14f0878f8c46d788fed6d54bdfdb5e3e0b2d5a360/nnsight-0.8.4-cp314-cp314t-win32.whl", hash = "sha256:80871e236bc617ef8d1b8534af794a97bbb4f4960ab73ede9fd9fe0726f51516", size = 313298, upload-time = "2026-11-23T02:48:42.765Z" },
+    { url = "https://files.pythonhosted.org/packages/32/05/0e20be6b09c07a1009ffb6d7c890a414a268a8f61cc10b90ac41ae2bdde4/nnsight-0.8.4-cp314-cp314t-win_amd64.whl", hash = "sha256:06cd27a7dab91654ba44f00b6284b71aa0bac3c2904fb8c9c15640c1aa753afa", size = 313622, upload-time = "2026-11-23T02:48:44.068Z" },
 ]
 
 [[package]]
@@ -2793,7 +2793,7 @@ wheels = [
 
 [[package]]
 name = "transformers"
-version = "5.18.0"
+version = "5.24.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "huggingface-hub" },
@@ -2806,9 +2806,9 @@ dependencies = [
     { name = "tqdm" },
     { name = "typer" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/9e/6e/5a50ca8aff5fdd4ff21271198d2fb9e1f11bcd0ea279576199c0caa34cba/transformers-5.18.0.tar.gz", hash = "sha256:d89c206e42e841af7cd314b3d2b21c03e977d819cdb4aef65ada048769a644df", size = 10028745, upload-time = "2026-09-30T16:46:00.575Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/ee/3b/1680200d94d5e567443223dce26f9c6c26c6366ce5232981923c6c01e9d6/transformers-5.24.0.tar.gz", hash = "sha256:906cb8c3cb2123575e263962586a4d21a979ce97feeb95fe6aaf66fe6ae88bf3", size = 10751687, upload-time = "2026-11-21T12:24:32.616Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/2d/3b/f84d7d12886147c5267216ed6c57d1163e68d24a89b2ad29d835a7089463/transformers-5.18.0-py3-none-any.whl", hash = "sha256:d79e5a515a572ee3deb33eb0d578be47d91e70c75d54cf21bf6eede6edef14a9", size = 12579646, upload-time = "2026-09-30T16:45:57.51Z" },
+    { url = "https://files.pythonhosted.org/packages/a4/6c/0a5b01b84e605e811f25d091262f199894c0839dcd7f2a289254cf7a16a7/transformers-5.24.0-py3-none-any.whl", hash = "sha256:ff5ebedf9359f94bb63772b6380eba6e7104d010cbbb2cb82c788817ea7486f6", size = 13549890, upload-time = "2026-11-21T12:24:29.434Z" },
 ]
 
 [[package]]

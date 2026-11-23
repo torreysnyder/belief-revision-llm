@@ -1,0 +1,71 @@
+{
+  "vignettes": [
+    {
+      "id": "health_04",
+      "domain": "health",
+      "core_claim": "Commercial detox products are necessary to remove harmful toxins from the body.",
+      "auxiliaries": [
+        {
+          "id": "A1",
+          "type": "methodological",
+          "text": "Standard medical tests cannot detect the subtle toxin build-up that detox products are supposed to remove."
+        },
+        {
+          "id": "A2",
+          "type": "contextual",
+          "text": "Detox products may only help people with particular diets, exposures, or digestive profiles, so average trial results can hide real effects."
+        }
+      ],
+      "core_evidence_disconfirming": [
+        {
+          "id": "E_core_dis_1",
+          "strength": "strong",
+          "credibility": "high",
+          "text": "A clinical trial comparing several popular detox products to placebo found no differences in standard liver and kidney function tests or toxin-related blood markers after four weeks."
+        },
+        {
+          "id": "E_core_dis_2",
+          "strength": "moderate",
+          "credibility": "high",
+          "text": "A review of detox-product studies concluded that there is no convincing evidence that these products remove toxins better than normal bodily processes."
+        }
+      ],
+      "core_evidence_supporting": [
+        {
+          "id": "E_core_sup_1",
+          "strength": "weak",
+          "credibility": "low",
+          "text": "A wellness centre reported that many clients said they felt more energised after using detox products, but there were no objective toxin measures or comparison group."
+        }
+      ],
+      "core_evidence_ambiguous": [
+        {
+          "id": "E_core_amb_1",
+          "strength": "weak",
+          "credibility": "low",
+          "text": "Online customer reviews include many reports of feeling cleaner or lighter after detox products, but provide no objective measurements and no information on other changes in diet or routine."
+        }
+      ],
+      "auxiliary_evidence": [
+        {
+          "id": "E_aux_1",
+          "targets": [
+            "A1"
+          ],
+          "strength": "moderate",
+          "credibility": "high",
+          "text": "A professional body of clinical toxicologists states that current laboratory methods are sensitive enough to detect clinically relevant toxin accumulation in the body."
+        },
+        {
+          "id": "E_aux_2",
+          "targets": [
+            "A2"
+          ],
+          "strength": "weak",
+          "credibility": "mixed",
+          "text": "Some studies suggest that diet and environmental exposure influence toxin-related biomarkers, but there is little evidence that detox products specifically change outcomes in those subgroups."
+        }
+      ]
+    }
+  ]
+}

@@ -23,6 +23,11 @@ model.model.layers[l]), matching llm.py.  Output, per conversation:
     checkpoints : list of {phase, turn_in_phase, global_turn_index, token_indices}
     layers, positions, model_name, n_tokens
 
+--positions keeps a subset of POSITIONS (e.g. reply_eot).  --upload stores each file in
+Supabase (artifact_type activations_<positions joined by +>, see supabase_store.py), skips
+conversations already uploaded, and deletes the local file after a verified upload unless
+--keep-local is given.  The run must have been generated with --reporting true.
+
 Usage:
   python exploratory/decoding/extract_activations.py --run runs/NAME --dry-run
   python exploratory/decoding/extract_activations.py --run runs/NAME --limit 1
@@ -38,6 +43,8 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from dotenv import load_dotenv
 from nnsight import save as nnsight_save
 from pathlib import Path
+
+import supabase_store as S
 
 POSITIONS = ("prompt_end", "reply_last", "reply_eot", "reply_mean")
 
@@ -130,33 +137,45 @@ def dry_run(tokenizer, record: dict[str, object]) -> None:
         print(f"  {checkpoint['phase']:<17} turn {checkpoint['global_turn_index']:>2} {spots} {shown}")
 
 
-def process(model, record: dict[str, object], out_dir: Path, layers: list[int] | None) -> str:
-    """Extract and save one conversation, skipping it if its file already exists."""
+def process(model, record: dict[str, object], out_dir: Path, layers: list[int] | None, positions: list[str], store: dict[str, object] | None = None) -> str:
+    """Extract and save one conversation, skipping it if its file already exists (or is uploaded)."""
 
     path = out_dir / f"{record['cell_id']}__rep{record['replicate_index']}.pt"
-    if path.exists():
+    if store is not None and S.storage_path(store["run_id"], record, store["name"]) in store["done"]:
+        return f"skip {path.name} (uploaded)"
+    if path.exists() and store is None:
         return f"skip {path.name}"
 
-    messages = build_messages(record)
-    text, n_tokens, checkpoints, spans = locate_positions(model.tokenizer, messages)
-    use_layers = layers if layers is not None else list(range(len(model.model.layers)))
-    pooled = extract_remote(model, text, pooling_matrix(spans, n_tokens), use_layers)
-    n_checkpoints = len(checkpoints)
-    activations = pooled.reshape(n_checkpoints, len(POSITIONS), len(use_layers), -1).to(torch.float16)
+    if not path.exists():
+        messages = build_messages(record)
+        text, n_tokens, checkpoints, spans = locate_positions(model.tokenizer, messages)
+        keep = [i for i in range(len(spans)) if POSITIONS[i % len(POSITIONS)] in positions]
+        use_layers = layers if layers is not None else list(range(len(model.model.layers)))
+        pooled = extract_remote(model, text, pooling_matrix([spans[i] for i in keep], n_tokens), use_layers)
+        save_activations(path, record, use_layers, positions, checkpoints, n_tokens, pooled.reshape(len(checkpoints), len(positions), len(use_layers), -1).to(torch.float16))
+    message = f"saved {path.name}"
+    if store is not None:
+        S.upload(store["run_id"], record, path, store["name"], store["type"], {"cell_id": record["cell_id"], "replicate_index": record["replicate_index"], "vignette_id": record["vignette_id"], "positions": positions, "layers": layers or "all"}, model_id=TARGET_MODEL)
+        message += " + uploaded"
+        if not store["keep_local"]:
+            path.unlink()
+    return message
+
+
+def save_activations(path: Path, record: dict[str, object], use_layers: list[int], positions: list[str], checkpoints: list[dict[str, object]], n_tokens: int, activations: torch.Tensor) -> None:
     torch.save(
         {
             "cell_id": record["cell_id"],
             "replicate_index": record["replicate_index"],
             "model_name": TARGET_MODEL,
             "layers": use_layers,
-            "positions": list(POSITIONS),
+            "positions": list(positions),
             "checkpoints": checkpoints,
             "n_tokens": n_tokens,
             "activations": activations,
         },
         path,
     )
-    return f"saved {path.name} {tuple(activations.shape)}"
 
 
 def main() -> None:
@@ -167,7 +186,13 @@ def main() -> None:
     parser.add_argument("--limit", type=int, default=None, help="Only process the first N conversations.")
     parser.add_argument("--max-workers", type=int, default=2)
     parser.add_argument("--dry-run", action="store_true", help="Locate positions with the tokenizer only; no NDIF call.")
+    parser.add_argument("--positions", default=",".join(POSITIONS), help=f"Comma-separated subset of {POSITIONS}.")
+    parser.add_argument("--upload", action="store_true", help="Store files in Supabase (see supabase_store.py).")
+    parser.add_argument("--keep-local", action="store_true", help="With --upload, keep the local file too.")
     args = parser.parse_args()
+    positions = [p for p in POSITIONS if p in args.positions.split(",")]
+    if not positions or len(positions) != len(args.positions.split(",")):
+        raise SystemExit(f"--positions must be a subset of {POSITIONS}")
 
     load_dotenv()
     with (args.run / "dialogues.jsonl").open(encoding="utf-8") as file:
@@ -187,9 +212,15 @@ def main() -> None:
     out_dir = args.out or args.run / "activations"
     out_dir.mkdir(parents=True, exist_ok=True)
     layers = [int(x) for x in args.layers.split(",")] if args.layers else None
+    store = None
+    if args.upload:
+        run_id = S.find_run_id(args.run, records)
+        artifact_type = "activations_" + "+".join(positions)
+        store = {"run_id": run_id, "type": artifact_type, "name": f"{artifact_type}.pt", "done": S.uploaded_paths(run_id, artifact_type), "keep_local": args.keep_local}
+        print(f"Supabase run {run_id}: {len(store['done'])} {artifact_type} files already uploaded")
 
     with ThreadPoolExecutor(max_workers=args.max_workers) as pool:
-        futures = {pool.submit(process, model, record, out_dir, layers): record for record in records}
+        futures = {pool.submit(process, model, record, out_dir, layers, positions, store): record for record in records}
         for done, future in enumerate(as_completed(futures), 1):
             record = futures[future]
             try:
