@@ -15,6 +15,12 @@ loses at most one vignette.  Two chains run at once:
                re-running skips what is already uploaded; then writes .posthoc_done
 Logs: runs/_pipeline_logs/<name>.<step>.log, and a one-line status per step on stdout.
 
+Watchdog (--stall-minutes, default 60): a step that makes no progress for that long is
+killed with its children.  Generation progress is dialogues.jsonl growing; a stalled
+generation is moved to runs/_failed/<name>-stalled-<time> and restarted from scratch
+(run_experiment.py cannot resume; up to --gen-attempts).  Post hoc progress is the step's
+log growing; a stalled step is simply rerun, since it skips finished conversations.
+
 A run folder that exists without .generated is a partial generation (run_experiment.py
 cannot resume); the pipeline skips it and says so.
 
@@ -40,6 +46,7 @@ LOGS = RUNS / "_pipeline_logs"
 VIGNETTES = ("health_02", "politics_02", "health_03", "politics_03", "health_04", "politics_04")
 PY = ["uv", "run", "--no-sync", "python"]
 PRINT_LOCK = threading.Lock()
+WATCH_INTERVAL = 30  # seconds between watchdog checks
 
 
 def say(message: str) -> None:
@@ -51,16 +58,55 @@ def run_name(vignette: str, suffix: str) -> str:
     return f"{vignette.replace('_', '')}-{suffix}"
 
 
-def run_step(name: str, step: str, command: list[str]) -> tuple[int, str]:
-    """Run one command with its output in a log file; returns (exit code, log text)."""
+STALLED = -999  # exit code reported when the watchdog killed a step
+
+
+def _size(path: Path) -> int:
+    return path.stat().st_size if path.exists() else 0
+
+
+def kill_tree(proc: subprocess.Popen) -> None:
+    """Kill a step and its children (uv run starts python as a child process)."""
+
+    if os.name == "nt":
+        subprocess.run(["taskkill", "/PID", str(proc.pid), "/T", "/F"], capture_output=True)
+    else:
+        proc.kill()
+    try:
+        proc.wait(timeout=60)
+    except subprocess.TimeoutExpired:
+        pass
+
+
+def run_step(name: str, step: str, command: list[str], stall_minutes: float = 0, progress: Path | None = None) -> tuple[int, str]:
+    """Run one command with its output in a log file; returns (exit code, log text).
+
+    Watchdog: with stall_minutes > 0, the step is killed when the progress file (default:
+    the step's own log) has not grown for that long, and the exit code is STALLED.
+    """
 
     LOGS.mkdir(parents=True, exist_ok=True)
     log = LOGS / f"{name}.{step}.log"
+    watched = progress or log
     say(f"{name}: {step} started (log {log.relative_to(ROOT)})")
     with log.open("a", encoding="utf-8") as file:
         file.write(f"\n=== {datetime.now():%Y-%m-%d %H:%M:%S} {' '.join(command)}\n")
         file.flush()
-        code = subprocess.run(command, cwd=ROOT, stdout=file, stderr=subprocess.STDOUT, env={**os.environ, "PYTHONIOENCODING": "utf-8"}).returncode
+        env = {**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONUNBUFFERED": "1"}
+        proc = subprocess.Popen(command, cwd=ROOT, stdout=file, stderr=subprocess.STDOUT, env=env)
+        last_size, last_change = _size(watched), time.monotonic()
+        while (code := proc.poll()) is None:
+            time.sleep(WATCH_INTERVAL)
+            size = _size(watched)
+            if size != last_size:
+                last_size, last_change = size, time.monotonic()
+            elif stall_minutes > 0 and time.monotonic() - last_change > stall_minutes * 60:
+                say(f"{name}: {step} STALLED ({watched.name} unchanged for {stall_minutes:g} min); killing it")
+                kill_tree(proc)
+                code = STALLED
+                break
+        if code == STALLED:
+            file.write(f"\n=== {datetime.now():%Y-%m-%d %H:%M:%S} killed by watchdog: no progress for {stall_minutes:g} min\n")
     text = log.read_text(encoding="utf-8", errors="replace")
     say(f"{name}: {step} finished with exit code {code}")
     return code, text
@@ -78,8 +124,19 @@ def generate(vignettes: list[str], args: argparse.Namespace) -> None:
             continue
         command = [*PY, "scripts/run_experiment.py", "--vignettes", f"data/vignettes_{vignette}.json", "--run-name", name, "--config", args.config, "--reporting", "true", "--max-workers", str(args.gen_workers)]
         command += ["--single-run"] if args.test else ["--replicates-per-cell", str(args.replicates)]
-        code, _ = run_step(name, "generate", command)
         dialogues = run_dir / "dialogues.jsonl"
+        for attempt in range(1, args.gen_attempts + 1):
+            code, _ = run_step(name, "generate", command, stall_minutes=args.stall_minutes, progress=dialogues)
+            if code != STALLED:
+                break
+            # run_experiment.py cannot resume: set the partial run aside and start over.
+            # Its conversations stay in Supabase as a separate (partial) run.
+            failed = RUNS / "_failed" / f"{name}-stalled-{datetime.now():%Y%m%d-%H%M%S}"
+            failed.parent.mkdir(parents=True, exist_ok=True)
+            run_dir.rename(failed)
+            say(f"{name}: generation attempt {attempt} stalled; partial run moved to {failed.relative_to(ROOT)}")
+            if attempt < args.gen_attempts:
+                time.sleep(args.retry_wait * 60)
         n_done = sum(1 for line in dialogues.open(encoding="utf-8") if line.strip()) if dialogues.exists() else 0
         expected = 1 if args.test else 72 * args.replicates
         say(f"{name}: {n_done}/{expected} conversations generated")
@@ -91,14 +148,18 @@ def generate(vignettes: list[str], args: argparse.Namespace) -> None:
             (run_dir / ".generation_failed").write_text(datetime.now().isoformat(), encoding="utf-8")
 
 
-def posthoc_step(name: str, step: str, command: list[str], passes: int = 3) -> bool:
+def posthoc_step(name: str, step: str, command: list[str], args: argparse.Namespace, passes: int = 3) -> bool:
+    """Repeat a step (it skips finished conversations) while conversations fail or it stalls."""
+
     for attempt in range(1, passes + 1):
-        code, text = run_step(name, f"{step}", command)
-        last = text.rsplit("\n=== ", 1)[-1]
+        code, text = run_step(name, f"{step}", command, stall_minutes=args.stall_minutes)
+        last = text.split("\n=== ")[-2 if code == STALLED else -1]
         failed = last.count("FAILED")
         if code == 0 and failed == 0:
             return True
         say(f"{name}: {step} pass {attempt}: exit {code}, {failed} failed conversations")
+        if attempt < passes and (code != 0 or failed > 50):
+            time.sleep(args.retry_wait * 60)  # many failures usually means NDIF or the network is down
     return False
 
 
@@ -118,9 +179,9 @@ def posthoc(vignettes: list[str], args: argparse.Namespace) -> None:
             say(f"{name}: post hoc already done")
             continue
         run = f"runs/{name}"
-        ok = posthoc_step(name, "extract", [*PY, str(HERE / "extract_activations.py"), "--run", run, "--positions", "reply_eot", "--upload", "--max-workers", str(args.workers), *limit])
-        ok &= posthoc_step(name, "probe", [*PY, str(HERE / "endorsement_probe.py"), "--run", run, "--formats", "AB", "--no-hidden", "--upload", "--keep-local", "--batch-size", str(args.batch_size), "--max-workers", str(args.workers), *limit])
-        ok &= posthoc_step(name, "collect", [*PY, str(HERE / "endorsement_probe.py"), "--run", run, "--collect"], passes=1)
+        ok = posthoc_step(name, "extract", [*PY, str(HERE / "extract_activations.py"), "--run", run, "--positions", "reply_eot", "--upload", "--max-workers", str(args.workers), *limit], args)
+        ok &= posthoc_step(name, "probe", [*PY, str(HERE / "endorsement_probe.py"), "--run", run, "--formats", "AB", "--no-hidden", "--upload", "--keep-local", "--batch-size", str(args.batch_size), "--max-workers", str(args.workers), *limit], args)
+        ok &= posthoc_step(name, "collect", [*PY, str(HERE / "endorsement_probe.py"), "--run", run, "--collect"], args, passes=1)
         if ok:
             (run_dir / ".posthoc_done").write_text(datetime.now().isoformat(), encoding="utf-8")
             say(f"{name}: post hoc done")
@@ -137,6 +198,9 @@ def main() -> None:
     parser.add_argument("--gen-workers", type=int, default=20, help="run_experiment.py --max-workers (conversations in parallel).")
     parser.add_argument("--workers", type=int, default=2, help="Post hoc --max-workers.")
     parser.add_argument("--batch-size", type=int, default=3, help="Probe prompts per NDIF request (6 AB prompts per checkpoint).")
+    parser.add_argument("--stall-minutes", type=float, default=60, help="Watchdog: kill a step whose progress file has not grown for this long (0 = off). Generation watches dialogues.jsonl, post hoc steps their log.")
+    parser.add_argument("--gen-attempts", type=int, default=3, help="Generation attempts per vignette; a stalled attempt is moved to runs/_failed/ and restarted from scratch.")
+    parser.add_argument("--retry-wait", type=float, default=10, help="Minutes to wait before retrying after a stall or a failed pass.")
     parser.add_argument("--only", choices=("generate", "posthoc"), default=None)
     parser.add_argument("--test", action="store_true", help="One conversation of the first vignette, run name pipeline-test-<vignette>.")
     args = parser.parse_args()
