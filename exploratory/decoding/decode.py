@@ -81,6 +81,8 @@ def endorsement_labels(run: Path) -> pd.DataFrame:
     columns = []
     for target, (fmt, mapping, value) in ENDORSEMENT_TARGETS.items():
         subset = scores[(scores["format"] == fmt) & ((scores["mapping"] == mapping) if mapping else True)]
+        if subset.empty:  # e.g. AB-only runs have no ABC targets
+            continue
         table = subset.groupby([*keys, "claim"])[value].mean().unstack("claim")
         table.columns = [f"{claim}_{target}" for claim in table.columns]
         columns.append(table)
